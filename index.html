@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>TODAY MEDICINE</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: sans-serif;
+  background: #f5f5f7;
+  color: #333;
+}
+.app {
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  padding: 13px 16px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px #0000000d;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+h3 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.date {
+  font-size: 11px;
+  color: #999;
+}
+.items {
+  display: flex;
+  gap: 10px;
+}
+.item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  background: #f7f6fa;
+  border-radius: 10px;
+}
+.item span {
+  font-size: 13px;
+  font-weight: 600;
+}
+input {
+  width: 19px;
+  height: 19px;
+  accent-color: #9b85c5;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <h3>TODAY MEDICINE</h3>
+    <div class="date" id="date"></div>
+  </div>
+  <div class="items">
+    <label class="item">
+      <span>아침</span>
+      <input type="checkbox" id="morning">
+    </label>
+    <label class="item">
+      <span>저녁</span>
+      <input type="checkbox" id="evening">
+    </label>
+  </div>
+</div>
+<script>
+const today = new Date().toLocaleDateString('sv-SE');
+document.getElementById('date').textContent = today;
+['morning','evening'].forEach(id => {
+  const key = today + '-' + id;
+  const checkbox = document.getElementById(id);
+  checkbox.checked = localStorage.getItem(key) === 'true';
+  checkbox.addEventListener('change', () => {
+    localStorage.setItem(key, checkbox.checked);
+  });
+});
+</script>
+</body>
+</html>
